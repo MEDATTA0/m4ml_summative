@@ -1,0 +1,15 @@
+name: summative-mml
+
+networks:
+  net:
+
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: api/Dockerfile
+    networks:
+      - net
+    ports:
+      - 8000:8000
+    restart: unless-stopped
