@@ -12,4 +12,6 @@ services:
       - net
     ports:
       - 8000:8000
+    volumes:
+      - ../linear_regression:/app/linear_regression
     restart: unless-stopped
