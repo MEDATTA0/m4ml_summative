@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from fastapi import BackgroundTasks, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sklearn.metrics import accuracy_score
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -93,14 +93,14 @@ _retrain_status = {
 
 
 class PredictionRequest(BaseModel):
-    cpu_allocation_efficiency: float
-    memory_allocation_efficiency: float
-    disk_io: float
-    network_latency: float
-    node_temperature: float
-    node_cpu_usage: float
-    node_memory_usage: float
-    pod_lifetime_seconds: int
+    cpu_allocation_efficiency: float = Field(ge=0.0, le=1.0)
+    memory_allocation_efficiency: float = Field(ge=0.0, le=1.0)
+    disk_io: float = Field(ge=0.0)
+    network_latency: float = Field(ge=0.0)
+    node_temperature: float = Field(ge=0.0)
+    node_cpu_usage: float = Field(ge=0.0, le=100.0)
+    node_memory_usage: float = Field(ge=0.0, le=100.0)
+    pod_lifetime_seconds: int = Field(ge=0)
     namespace: Literal["default", "dev", "kube-system", "prod"]
     event_type: Literal["Error", "Normal", "Warning"]
     event_message: Literal["Completed", "Failed", "Killed", "OOMKilled", "Started"]
