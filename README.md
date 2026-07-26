@@ -4,7 +4,7 @@ ML assignment predicting whether a Kubernetes pod triggers a scaling event (`sca
 
 **Video Link**: https://youtu.be/LAqDj5amfok
 
-**Public API**: https://m4ml-summative.onrender.com
+**Public API**: https://m4ml-summative.onrender.com/docs
 
 ## Layout
 
