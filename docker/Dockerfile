@@ -26,4 +26,4 @@ COPY --chown=1000:1000 linear_regression/preprocessing.joblib /app/linear_regres
 
 EXPOSE 8000
 
-CMD ["uv", "run", "fastapi", "run", "api/main.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uv", "run", "fastapi", "run", "api/prediction.py", "--host", "0.0.0.0", "--port", "8000"]

@@ -13,7 +13,7 @@ ML assignment predicting whether a Kubernetes pod triggers a scaling event (`sca
   - `model.joblib` — the model actually served by the API; overwritten in place whenever `/upload-data` or `/stream-data` triggers a retrain.
   - `preprocessing.joblib` — fitted `StandardScaler`, fixed one-hot category lists, and the exact feature column order the model expects.
   - `random_forest.joblib` — the original artifact produced by the notebook, left untouched by retraining.
-- **`api/main.py`** — FastAPI app:
+- **`api/prediction.py`** — FastAPI app:
   - `POST /predict` — single prediction.
   - `POST /upload-data` — bulk CSV upload of labeled rows; appends to `linear_regression/incoming_data.csv` and warm-start retrains the model in the background.
   - `POST /stream-data` — single labeled record; buffered in memory and auto-retrains once enough records accumulate.
