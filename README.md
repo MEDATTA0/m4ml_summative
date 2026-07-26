@@ -1,3 +1,12 @@
+# AutoKube (Kubernetes Scaling Event Prediction)
+
+## Mission
+My mission is to help startups build secure, reliable, and scalable systems using modern technologies.
+
+One recurring challenge is that Kubernetes' native self-healing is deterministic and metrics-only, unable to reason about application-level failures requiring log analysis.
+
+This notebook explores a lightweight ML model that runs inside the cluster, predicting scaling events from pod metrics without exposing data externally. The dataset is synthetic Kubernetes performance metrics capturing pod resource usage, node conditions, and event types.
+
 # Kubernetes Scaling Event Predictor
 
 ML assignment predicting whether a Kubernetes pod triggers a scaling event (`scaling_event`) from cluster/pod metrics (CPU/memory allocation efficiency, disk I/O, network latency, node temperature/usage, pod lifetime, namespace, event type/message). Served via a FastAPI backend with a Flutter web frontend.
