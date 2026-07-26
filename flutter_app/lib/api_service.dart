@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-const String apiBaseUrl = 'http://127.0.0.1:8000';
+const String apiBaseUrl = 'https://m4ml-summative.onrender.com';
 
 class PredictionResult {
   final bool scalingEvent;

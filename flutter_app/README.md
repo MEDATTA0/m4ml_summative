@@ -1,17 +1,24 @@
-# flutter_app
+# Kubernetes Scaling Predictor — Flutter client
 
-A new Flutter project.
+A Flutter web app with a form for the Kubernetes scaling-event prediction API (see the root `README.md` for the backend).
 
-## Getting Started
+## Structure
 
-This project is a starting point for a Flutter application.
+- `lib/api_service.dart` — HTTP client, request/response models, and the `apiBaseUrl` constant.
+- `lib/prediction_form.dart` — the prediction form UI.
+- `lib/main.dart` — app entry point.
 
-A few resources to get you started if this is your first Flutter project:
+## Running
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```
+flutter pub get
+flutter run -d chrome
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Pointing at a different backend
+
+`apiBaseUrl` in `lib/api_service.dart` defaults to the deployed API (`https://m4ml-summative.onrender.com`). To test against a locally running backend instead, change it to:
+
+```dart
+const String apiBaseUrl = 'http://127.0.0.1:8000';
+```
