@@ -2,6 +2,10 @@
 
 ML assignment predicting whether a Kubernetes pod triggers a scaling event (`scaling_event`) from cluster/pod metrics (CPU/memory allocation efficiency, disk I/O, network latency, node temperature/usage, pod lifetime, namespace, event type/message). Served via a FastAPI backend with a Flutter web frontend.
 
+**Video Link**: https://youtu.be/LAqDj5amfok
+
+**Public API**: https://m4ml-summative.onrender.com
+
 ## Layout
 
 - **`linear_regression/`** — training notebook and model artifacts.
